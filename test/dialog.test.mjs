@@ -123,3 +123,11 @@ test("an unknown site is asked again", () => {
   assert.match(s.handle("hello there").text, /Which site/);
   assert.equal(s.stage, "identify");
 });
+
+test("goodbye ends the call from the menu", () => {
+  const store = new HandoverStore();
+  const s = call(store, "CA13");
+  s.handle("North Depot");
+  const r = s.handle("goodbye");
+  assert.equal(r.end, true);
+});

@@ -49,3 +49,7 @@ The webhook returns TwiML that connects the call to `wss://<your-host>/relay`. T
 ## Data
 
 All names and sites in the demo are made up.
+
+## License
+
+MIT. See LICENSE.
