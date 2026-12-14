@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shift Handover Line</title>
+    <style>
+      body { margin: 0 auto; max-width: 960px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; color: #1d1d1d; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border-bottom: 1px solid #ddd; text-align: left; padding: 8px; }
+      .urgent { color: #9b1c1c; font-weight: 600; }
+      .note { background: #eef3f8; padding: 8px 12px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>Shift Handover Line</h1>
+    <p class="note">Demo board. All names and sites are made up.</p>
+    <p>Items saved by phone, urgent first. The page refreshes every 5 seconds.</p>
+    <table>
+      <thead><tr><th>Item</th><th>Site</th><th>Kind</th><th>Text</th><th>From</th><th>Status</th><th>Saved</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <script>
+      async function load() {
+        const r = await fetch("/api/handovers", { cache: "no-store" });
+        const data = await r.json();
+        const body = document.getElementById("rows");
+        body.textContent = "";
+        const rank = { urgent: 0, pending: 1, done: 2 };
+        data.items.sort((a, b) => (a.status === b.status ? rank[a.kind] - rank[b.kind] : a.status === "open" ? -1 : 1));
+        for (const i of data.items) {
+          const tr = document.createElement("tr");
+          for (const v of [i.id, i.site, i.kind, i.text, i.author, i.status, i.createdAt]) {
+            const td = document.createElement("td");
+            td.textContent = v;
+            if (i.kind === "urgent" && i.status === "open") td.className = "urgent";
+            tr.appendChild(td);
+          }
+          body.appendChild(tr);
+        }
+      }
+      load();
+      setInterval(load, 5000);
+    </script>
+  </body>
+</html>

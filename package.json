@@ -1,0 +1,15 @@
+{
+  "name": "shift-handover-line",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A phone line for shift handovers: confirm before saving, store each item once, read it back to the next shift.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
