@@ -44,7 +44,7 @@ The webhook returns TwiML that connects the call to `wss://<your-host>/relay`. T
 
 ## Tests
 
-`npm test` runs 14 tests: confirmation before saving, discarding on "no", dropped calls, duplicate confirmation, urgent-first read-back, marking items done, site separation, interruptions, an end-to-end Conversation Relay session over WebSocket, the webhook TwiML, and the signature check.
+`npm test` runs 23 tests: confirmation before saving, discarding on "no", dropped calls, duplicate confirmation, urgent-first read-back, marking items done, site separation, interruptions, an end-to-end Conversation Relay session over WebSocket, the webhook TwiML, the signature check, the `/health` and `/voice` edge cases, signature rejection on the webhook, saved items surviving a restart from `HANDOVER_DATA`, and the Render config and license.
 
 ## Data
 
@@ -52,4 +52,4 @@ All names and sites in the demo are made up.
 
 ## License
 
-MIT. See LICENSE.
+MIT. See LICENSE. The license file is at the top level of the repository.
